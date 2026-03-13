@@ -109,7 +109,3 @@ Typical cases:
 - role/date/status/source/confidence metadata
 - relationships that need their own stable ID
 - relationships involving more than two entities
-
-## Not Implemented Yet
-
-Query commands are intentionally deferred until a fully generic query contract is defined.

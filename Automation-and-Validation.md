@@ -58,7 +58,7 @@ Run it from repository root:
 python scripts/automation/build_indexes.py
 ```
 
-Current index examples once you add matching config and data:
+Example index outputs when matching config and data exist:
 
 - `notes/indexes/all_programs.md`
 - `notes/indexes/program_mentors.md`

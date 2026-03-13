@@ -2,8 +2,6 @@
 
 This wiki is the user-facing guide for building and using GitPKM.
 
-Release milestone: first version (0.1.0).
-
 ## Recommended Reading Order
 
 1. [Quickstart](Quickstart)
@@ -12,7 +10,6 @@ Release milestone: first version (0.1.0).
 4. [Automation and Validation](Automation-and-Validation)
 5. [Publishing Safety](Publishing-Safety)
 6. [Operational Conventions](Operational-Conventions)
-7. [Implementation Roadmap](Implementation-Roadmap)
 
 ## Philosophy
 
