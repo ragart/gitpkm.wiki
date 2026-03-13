@@ -1,5 +1,3 @@
-# Operational Conventions
-
 This page defines working conventions for contributors.
 
 ## Branching

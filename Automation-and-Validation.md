@@ -1,5 +1,3 @@
-# Automation and Validation
-
 Automation keeps the PKM consistent while preserving manual writing.
 
 Validation and schema rules are defined in [Schema Contract](Schema-Contract).

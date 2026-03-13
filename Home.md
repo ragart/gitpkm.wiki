@@ -1,5 +1,3 @@
-# GitPKM Wiki
-
 This wiki is the user-facing guide for building and using GitPKM.
 
 ## Recommended Reading Order

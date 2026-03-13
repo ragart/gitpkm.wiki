@@ -1,5 +1,3 @@
-# Publishing Safety
-
 Use this checklist before publishing PKM data or example content.
 
 ## Privacy Checklist

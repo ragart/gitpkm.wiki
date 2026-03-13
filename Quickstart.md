@@ -1,5 +1,3 @@
-# Quickstart
-
 This quickstart gets GitPKM running in a few minutes.
 
 ## Prerequisites

@@ -1,5 +1,3 @@
-# Data Model and IDs
-
 GitPKM treats CSV files as relational tables and Markdown files as narrative/knowledge pages.
 
 For strict implementation rules, see [Schema Contract](Schema-Contract).

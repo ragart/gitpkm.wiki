@@ -1,5 +1,3 @@
-# CLI
-
 GitPKM currently provides a small CLI for creating entity rows and relationship rows.
 
 Current commands:

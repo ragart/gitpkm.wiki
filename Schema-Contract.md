@@ -1,5 +1,3 @@
-# Schema Contract
-
 This page defines the minimum contract that all GitPKM implementations should follow.
 
 ## 1. ID Specification
