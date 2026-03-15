@@ -12,9 +12,9 @@ Stable IDs are mandatory in all source tables and notes.
 
 Examples:
 
-- `person_salva`
-- `org_thu`
-- `prog_thu_king_mentorship`
+- `person_alex`
+- `org_learning_hub`
+- `prog_career_mentorship`
 
 Rules:
 
@@ -43,7 +43,7 @@ Example:
 
 ```csv
 id,person_id,program_id,role
-part_salva_mentee,person_salva,prog_thu_king_mentorship,mentee
+part_alex_mentee,person_alex,prog_career_mentorship,mentee
 ```
 
 ## 3. Foreign-Key Naming Convention
@@ -66,7 +66,7 @@ Entity notes should include frontmatter with matching ID:
 
 ```md
 ---
-id: person_salva
+id: person_alex
 type: person
 ---
 ```

@@ -97,14 +97,14 @@ Use directive-bearing markers:
 
 ## Related Items
 <!-- GENERATED START: list:programs -->
-- [prog_thu_king_mentorship](../programs/prog_thu_king_mentorship.md)
+- [prog_career_mentorship](../programs/prog_career_mentorship.md)
 <!-- GENERATED END -->
 
 ## Related Items Table
 <!-- GENERATED START: table:programs -->
 | id | name |
 | --- | --- |
-| [prog_thu_king_mentorship](../programs/prog_thu_king_mentorship.md) | King Mentorship |
+| [prog_career_mentorship](../programs/prog_career_mentorship.md) | Career Mentorship |
 <!-- GENERATED END -->
 ```
 

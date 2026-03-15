@@ -13,10 +13,10 @@ The tooling does not singularize or pluralize them for you.
 
 Examples:
 
-- `python pkm.py new person "Salva"` writes to `data/person.csv`
-- `python pkm.py new people "Salva"` writes to `data/people.csv`
-- `python pkm.py new program "Mentorship"` writes to `data/program.csv`
-- `python pkm.py new programs "Mentorship"` writes to `data/programs.csv`
+- `python pkm.py new person "Alex"` writes to `data/person.csv`
+- `python pkm.py new people "Alex"` writes to `data/people.csv`
+- `python pkm.py new program "Career Mentorship"` writes to `data/program.csv`
+- `python pkm.py new programs "Career Mentorship"` writes to `data/programs.csv`
 
 This same exact-name rule also affects:
 
@@ -37,9 +37,9 @@ python pkm.py new <dataset> <name>
 Examples:
 
 ```bash
-python pkm.py new person "Salva"
-python pkm.py new people "Salva"
-python pkm.py new program "THU Mentorship"
+python pkm.py new person "Alex"
+python pkm.py new people "Alex"
+python pkm.py new program "Career Mentorship"
 ```
 
 Behavior:
@@ -53,7 +53,7 @@ Behavior:
 Example with explicit ID:
 
 ```bash
-python pkm.py new person "Salva" --id person_salva
+python pkm.py new person "Alex" --id person_alex
 ```
 
 ## `link`
@@ -69,8 +69,8 @@ python pkm.py link <source_id> <target_id> [--table <relation_table>] [--id <row
 Examples:
 
 ```bash
-python pkm.py link person_salva program_thu_mentorship --table participation --role mentor
-python pkm.py link person_salva org_thu --table affiliation --set status=active
+python pkm.py link person_alex program_career_mentorship --table participation --role mentor
+python pkm.py link person_alex org_learning_hub --table affiliation --set status=active
 ```
 
 Behavior:
@@ -92,7 +92,7 @@ Example created row:
 
 ```csv
 id,person_id,program_id,role
-participation_person_salva_program_thu_mentorship,person_salva,program_thu_mentorship,mentor
+participation_person_alex_program_career_mentorship,person_alex,program_career_mentorship,mentor
 ```
 
 ## When Link Tables Are Useful

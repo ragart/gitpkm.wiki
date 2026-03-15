@@ -9,9 +9,9 @@ Stable IDs are the bridge between CSV, Markdown, and scripts.
 Examples:
 
 ```text
-person_salva
-org_thu
-prog_thu_king_mentorship
+person_alex
+org_learning_hub
+prog_career_mentorship
 ```
 
 ## ID Guidance
@@ -35,8 +35,8 @@ Dataset names are treated literally by the tooling.
 
 Examples:
 
-- `new person "Salva"` writes to `person.csv`
-- `new people "Salva"` writes to `people.csv`
+- `new person "Alex"` writes to `person.csv`
+- `new people "Alex"` writes to `people.csv`
 
 The system does not auto-singularize or auto-pluralize dataset names.
 
@@ -50,8 +50,8 @@ That same exact-name rule applies to:
 
 ```csv
 id,person_id,program_id,role
-part_salva_mentee,person_salva,prog_thu_king_mentorship,mentee
-part_john_mentor,person_john,prog_thu_king_mentorship,mentor
+part_alex_mentee,person_alex,prog_career_mentorship,mentee
+part_taylor_mentor,person_taylor,prog_career_mentorship,mentor
 ```
 
 Use direct foreign keys on entity tables for simple one-to-one and one-to-many relationships.
@@ -80,7 +80,7 @@ Each entity may have a note with matching frontmatter:
 
 ```md
 ---
-id: person_salva
+id: person_alex
 type: people
 ---
 ```
@@ -90,8 +90,8 @@ type: people
 Use relative Markdown links by ID label:
 
 ```text
-[person_salva](../people/person_salva.md)
-[prog_thu_king_mentorship](../programs/prog_thu_king_mentorship.md)
+[person_alex](../people/person_alex.md)
+[prog_career_mentorship](../programs/prog_career_mentorship.md)
 ```
 
 Write inline links as `[id](relative/path/to/id.md)`.

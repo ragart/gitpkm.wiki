@@ -44,8 +44,8 @@ Dataset names are exact.
 
 Examples:
 
-- `python pkm.py new person "Salva"` writes to `data/person.csv`
-- `python pkm.py new people "Salva"` writes to `data/people.csv`
+- `python pkm.py new person "Alex"` writes to `data/person.csv`
+- `python pkm.py new people "Alex"` writes to `data/people.csv`
 
 The tooling does not singularize or pluralize dataset names for you.
 
