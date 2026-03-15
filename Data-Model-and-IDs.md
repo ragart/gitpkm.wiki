@@ -87,11 +87,11 @@ type: people
 
 ## Link Format
 
-Use wiki links by ID:
+Use relative Markdown links by ID label:
 
 ```text
-[[person_salva]]
-[[prog_thu_king_mentorship]]
+[person_salva](../people/person_salva.md)
+[prog_thu_king_mentorship](../programs/prog_thu_king_mentorship.md)
 ```
 
-Write inline links directly as `[[id]]`.
+Write inline links as `[id](relative/path/to/id.md)`.

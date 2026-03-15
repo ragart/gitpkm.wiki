@@ -97,18 +97,26 @@ Use directive-bearing markers:
 
 ## Related Items
 <!-- GENERATED START: list:programs -->
-- [[prog_thu_king_mentorship]]
+- [prog_thu_king_mentorship](../programs/prog_thu_king_mentorship.md)
 <!-- GENERATED END -->
 
 ## Related Items Table
 <!-- GENERATED START: table:programs -->
 | id | name |
 | --- | --- |
-| [[prog_thu_king_mentorship]] | King Mentorship |
+| [prog_thu_king_mentorship](../programs/prog_thu_king_mentorship.md) | King Mentorship |
 <!-- GENERATED END -->
 ```
 
 Only the content between markers is script-managed.
+
+Generated links use relative Markdown paths so they resolve in local Markdown preview and on GitHub.
+
+If older notes still contain wiki links, migrate them with:
+
+```bash
+python scripts/automation/migrate_wikilinks.py
+```
 
 ## Pre-Commit Flow (Recommended)
 

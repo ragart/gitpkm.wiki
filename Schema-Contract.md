@@ -87,8 +87,9 @@ Example with `people.csv`, `organizations.csv`, `programs.csv`:
 
 Accepted entity link forms in Markdown:
 
-- wiki link: `[[entity_id]]`
-- shorthand while writing: `@entity_id` (must be resolved by script)
+- relative Markdown link: `[entity_id](relative/path/to/entity_id.md)`
+
+Generators should emit links as relative Markdown paths so links resolve both locally and on GitHub.
 
 ## 6. Generated Content Contract
 
@@ -112,7 +113,7 @@ Validation should classify failures as:
 - missing required column
 - duplicate primary ID
 - unresolved foreign key
-- unresolved wiki link
+- unresolved entity link target
 - frontmatter ID mismatch when note exists
 - invalid frontmatter type for entity note
 - invalid generated marker structure (nested, unmatched start/end)
