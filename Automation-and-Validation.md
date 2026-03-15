@@ -47,8 +47,11 @@ python scripts/automation/generate_pages.py
 ## `scripts/automation/build_indexes.py`
 
 - Build index pages from `indexes` config in `schema/automation.json`.
+- Auto-build default entity indexes for every entity table found in `data/*.csv`.
+	- Output pattern: `notes/indexes/all_<entity_table>.md`
 - Keep output deterministic (stable ordering).
 - Remove configured outputs when source tables are missing or empty (default behavior).
+- If an auto index output name collides with an explicit `schema/automation.json` index output, the explicit config wins and the auto index is skipped.
 
 Run it from repository root:
 
@@ -176,7 +179,7 @@ PKM_PYTHON_BIN=python3
 `schema/automation.json` is intentionally empty in the starter template.
 
 - Baseline note generation still works from entity tables in `data/`
-- No `indexes`: index generation is skipped
+- No `indexes`: explicit index generation is skipped, but default auto entity indexes are still generated
 
 Add index rules there when you want generated index pages.
 
