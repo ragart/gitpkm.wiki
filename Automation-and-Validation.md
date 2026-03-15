@@ -49,6 +49,7 @@ python scripts/automation/generate_pages.py
 - Build index pages from `indexes` config in `schema/automation.json`.
 - Auto-build default entity indexes for every entity table found in `data/*.csv`.
 	- Output pattern: `notes/indexes/all_<entity_table>.md`
+	- Format: markdown table with all CSV columns; `id` values are linked to note pages
 - Keep output deterministic (stable ordering).
 - Remove configured outputs when source tables are missing or empty (default behavior).
 - If an auto index output name collides with an explicit `schema/automation.json` index output, the explicit config wins and the auto index is skipped.
