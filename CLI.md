@@ -1,8 +1,15 @@
-GitPKM currently provides a small CLI for creating entity rows and relationship rows.
+GitPKM currently provides two separated workflows:
+
+- Local CLI editing (`pkm.py`)
+- Remote GitHub editing (Issue Forms + Actions)
+
+## Local CLI Editing
+
+The local CLI provides commands for creating entity rows and relationship rows.
 
 Current commands:
 
-- `python pkm.py new <dataset> <name>`
+- `python pkm.py new <dataset> <name> [--id <entity_id>] [--columns col1,col2] [--set key=value]`
 - `python pkm.py link <source_id> <target_id> [--table <relation_table>] [--id <row_id>] [--role <role>] [--set key=value]`
 
 ## Dataset Naming Rule
@@ -31,7 +38,7 @@ Create a new entity row and then run note/index automation.
 Syntax:
 
 ```bash
-python pkm.py new <dataset> <name>
+python pkm.py new <dataset> <name> [--id <entity_id>] [--columns col1,col2] [--set key=value]
 ```
 
 Examples:
@@ -40,15 +47,31 @@ Examples:
 python pkm.py new person "Alex"
 python pkm.py new people "Alex"
 python pkm.py new program "Career Mentorship"
+python pkm.py new vip_people "Iune Banderas" --columns status,rarity
+python pkm.py new people "Alex" --set email=alex@example.com --set status=active
 ```
 
 Behavior:
 
 - creates `data/<dataset>.csv` if missing
 - requires entity tables to have at least `id,name`
+- when creating a missing dataset, columns from `--columns` are added
+- when creating a missing dataset, field keys from `--set` are also added as new columns
 - generates a default ID like `<dataset>_<slug>` unless `--id` is provided
+- allows setting any existing entity-table column with repeated `--set key=value`
 - creates a baseline note if one does not exist
 - reruns generation and index automation
+
+### New Dataset Bootstrap
+
+When the dataset does not exist yet:
+
+- `--columns` defines initial columns
+- keys used by `--set` are also created as columns
+
+When the dataset already exists:
+
+- `--set` and `--columns` keys must match existing columns
 
 Example with explicit ID:
 
@@ -107,3 +130,51 @@ Typical cases:
 - role/date/status/source/confidence metadata
 - relationships that need their own stable ID
 - relationships involving more than two entities
+
+## Remote GitHub Editing
+
+Use GitHub Issue Forms when editing from GitHub web UI.
+
+### GitHub Issue Forms
+
+For remote editing in GitHub, use issue forms instead of manual CSV edits.
+
+Available forms:
+
+- Add Entity
+- Add Relationship
+
+Workflow behavior:
+
+- each form adds a label (`pkm:add-entity` or `pkm:add-link`)
+- if labels do not exist yet, the workflow creates them automatically
+- each issue request is processed once on open (no duplicate run from self-applied labels)
+- automation is repo-gated by file `.github/pkm-issue-ops.enabled`
+- request type is detected by label, issue title prefix, or form body sections
+- the workflow parses the issue body
+- it runs the equivalent CLI command (`pkm.py new` or `pkm.py link`)
+- automation regenerates notes and indexes as needed
+- changes are committed directly to the default branch
+- processed issues are automatically closed
+- if request type cannot be recognized, the workflow adds an explanatory issue comment instead of silently skipping
+
+Repository targeting:
+
+- Official/code repository: keep `.github/pkm-issue-ops.enabled` absent (automation disabled)
+- Implementation repositories: add `.github/pkm-issue-ops.enabled` (automation enabled)
+
+Permission requirement:
+
+- workflow needs write access to repository contents and issues
+- if default branch is protected, allow this workflow to push or use an exception policy
+
+Runtime note:
+
+- workflow sets `FORCE_JAVASCRIPT_ACTIONS_TO_NODE24=true` and uses `actions/github-script@v8`.
+
+Field rules:
+
+- Additional Fields must be one `key=value` pair per line
+- for existing datasets, keys must match existing CSV columns
+- for new datasets, columns can be defined via Dataset Columns and/or derived from Additional Fields keys
+- source and target IDs in relationship forms must already exist
