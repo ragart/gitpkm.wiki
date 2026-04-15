@@ -10,6 +10,7 @@ The local CLI provides commands for creating entity rows and relationship rows.
 Current commands:
 
 - `python pkm.py new <dataset> <name> [--id <entity_id>] [--columns col1,col2] [--set key=value]`
+- `python pkm.py update <dataset> <id> --set key=value`
 - `python pkm.py link <source_id> <target_id> [--table <relation_table>] [--id <row_id>] [--role <role>] [--set key=value]`
 - `python pkm.py reprocess-notes`
 
@@ -79,6 +80,30 @@ Example with explicit ID:
 ```bash
 python pkm.py new person "Alex" --id person_alex
 ```
+
+## `update`
+
+Update an existing entity row by ID.
+
+Syntax:
+
+```bash
+python pkm.py update <dataset> <id> --set key=value
+```
+
+Examples:
+
+```bash
+python pkm.py update people people_alex --set email=alex@example.com
+python pkm.py update game_disc disc_cusa --set game_title_id=game_title_13_sentinels --set status=released
+```
+
+Behavior:
+
+- requires the target dataset and ID to already exist
+- rejects unknown columns
+- supports updating in-table foreign-key columns such as `*_id`
+- reruns generation and index automation when data changes
 
 ## `link`
 
@@ -156,6 +181,7 @@ Available forms:
 
 - Add Entity
 - Add Relationship
+- Update Entity
 
 Workflow behavior:
 
@@ -165,7 +191,7 @@ Workflow behavior:
 - automation is repo-gated by file `.github/pkm-issue-ops.enabled`
 - request type is detected by label, issue title prefix, or form body sections
 - the workflow parses the issue body
-- it runs the equivalent CLI command (`pkm.py new` or `pkm.py link`)
+- it runs the equivalent CLI command (`pkm.py new`, `pkm.py link`, or `pkm.py update`)
 - the workflow runs the full automation pipeline (`generate_pages`, `build_indexes`, `update_readme_directory`, `validate`)
 - changes are committed directly to the default branch
 - processed issues are automatically closed
