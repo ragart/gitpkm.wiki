@@ -166,7 +166,7 @@ Workflow behavior:
 - request type is detected by label, issue title prefix, or form body sections
 - the workflow parses the issue body
 - it runs the equivalent CLI command (`pkm.py new` or `pkm.py link`)
-- automation regenerates notes and indexes as needed
+- the workflow runs the full automation pipeline (`generate_pages`, `build_indexes`, `update_readme_directory`, `validate`)
 - changes are committed directly to the default branch
 - processed issues are automatically closed
 - if request type cannot be recognized, the workflow adds an explanatory issue comment instead of silently skipping
