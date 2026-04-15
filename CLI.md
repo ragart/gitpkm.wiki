@@ -11,6 +11,7 @@ Current commands:
 
 - `python pkm.py new <dataset> <name> [--id <entity_id>] [--columns col1,col2] [--set key=value]`
 - `python pkm.py link <source_id> <target_id> [--table <relation_table>] [--id <row_id>] [--role <role>] [--set key=value]`
+- `python pkm.py reprocess-notes`
 
 ## Dataset Naming Rule
 
@@ -130,6 +131,18 @@ Typical cases:
 - role/date/status/source/confidence metadata
 - relationships that need their own stable ID
 - relationships involving more than two entities
+
+## `reprocess-notes`
+
+Re-render all note headers and generated blocks from current CSV tables.
+
+Syntax:
+
+```bash
+python pkm.py reprocess-notes
+```
+
+Use this after schema or data changes when you want to refresh note frontmatter and generated sections in one pass.
 
 ## Remote GitHub Editing
 
