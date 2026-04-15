@@ -157,11 +157,27 @@ Workflow behavior:
 - changes are committed directly to the default branch
 - processed issues are automatically closed
 - if request type cannot be recognized, the workflow adds an explanatory issue comment instead of silently skipping
+- only repository maintainers (`OWNER`, `MEMBER`, `COLLABORATOR`) may trigger the automation
 
 Repository targeting:
 
-- Official/code repository: keep `.github/pkm-issue-ops.enabled` absent (automation disabled)
-- Implementation repositories: add `.github/pkm-issue-ops.enabled` (automation enabled)
+- Issue forms are visible only from the repository default branch.
+- Official/code repository: keep the issue templates off the default branch.
+- Implementation repositories: put the issue templates on the default branch if you want the forms visible there.
+- If you prefer a separate implementation branch, you can make that branch the default branch for that repository.
+- The `.github/pkm-issue-ops.enabled` file only gates automation, not form visibility.
+
+Recommended setup used by this project:
+
+- Keep `main` as the official branch without issue-form templates.
+- Keep `issue-ops` as the implementation branch with issue templates and workflow files.
+- Set the implementation repository default branch to `issue-ops` so forms are visible there.
+
+Sync workflow:
+
+- Merge or rebase `issue-ops` on top of `main` after each stable release.
+- Prefer merge if you want lower maintenance risk for workflow/template history.
+- Prefer rebase if you require linear history and can resolve conflicts consistently.
 
 Permission requirement:
 
